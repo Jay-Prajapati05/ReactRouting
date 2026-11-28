@@ -1,0 +1,267 @@
+Program 1
+
+text = "banana apple mango orange"
+words = text.split()
+words.sort()
+print(words)
+print(" ".join(words))
+
+Program 2
+text = "Python is easy to learn"
+word = "easy"
+
+if word in text:
+    print("Found")
+else:
+    print("Not Found")
+Program 3
+
+name = "Nehal"
+age = 51
+
+print(f"My name is {name} and I am {age} years old.")
+print("My name is {} and I am {} years old.".format(name, age))
+
+Program 4
+
+text = "I like Java."
+new_text = text.replace("Java", "Python")
+print(new_text)
+
+Program 5
+
+text = "Python is very very easy"
+words = text.split()
+filtered = [word for word in words if word != "very"]
+print(" ".join(filtered))
+
+Program 6
+
+text = "Python is easy to learn"
+count = len(text.split())
+print(count)
+
+Program 7
+
+import string
+
+text = "Hello, World! Welcome."
+result = text.translate(str.maketrans('', '', string.punctuation))
+print(result)
+
+Program 8
+
+text = "Apple,Banana,Mango,Orange"
+tokens = text.split(",")
+print(tokens)
+
+Program 9
+
+text = "Python Programming"
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())
+print(text.swapcase())
+
+Program 10
+
+text = "Python is easy"
+words = text.split()
+print(words)
+
+joined = "-".join(words)
+print(joined)
+
+Program 11
+
+from transformers import pipeline
+
+summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
+
+text = "Your long text here..."
+
+result = summarizer(text, max_length=60, min_length=20, do_sample=False)
+print(result[0]["summary_text"])
+
+Program 12
+
+from transformers import pipeline
+
+translator = pipeline("translation", model="Helsinki-NLP/opus-mt-en-fr")
+
+text = "Artificial Intelligence is changing the world."
+
+result = translator(text)
+print(result[0]["translation_text"])
+
+Program 13
+
+from transformers import pipeline
+
+paraphraser = pipeline(
+    "text2text-generation",
+    model="humarin/chatgpt_paraphraser_on_T5_base"
+)
+
+text = "Python is an easy programming language."
+
+result = paraphraser(text)
+print(result[0]["generated_text"])
+
+Program 14
+
+from transformers import pipeline
+
+simplifier = pipeline("text2text-generation", model="t5-small")
+
+text = "simplify: The physician administered medication."
+
+result = simplifier(text)
+print(result[0]["generated_text"])
+
+Program 15
+
+from transformers import pipeline
+
+corrector = pipeline(
+    "text2text-generation",
+    model="vennify/t5-base-grammar-correction"
+)
+
+text = "grammar: He go to school yesterday."
+
+result = corrector(text)
+print(result[0]["generated_text"])
+
+Program 16
+
+from transformers import pipeline
+
+generator = pipeline("text2text-generation", model="google/flan-t5-base")
+
+text = "Expand: AI helps doctors."
+
+result = generator(text)
+print(result[0]["generated_text"])
+
+Program 17
+
+from transformers import pipeline
+
+generator = pipeline("text-generation", model="gpt2")
+
+result = generator("Artificial Intelligence", max_length=80)
+print(result[0]["generated_text"])
+
+Program 18
+
+from transformers import pipeline
+
+generator = pipeline("text-generation", model="gpt2")
+
+result = generator("Python is", max_length=50)
+print(result[0]["generated_text"])
+
+Program 19
+
+from transformers import pipeline
+
+qa = pipeline("question-answering")
+
+result = qa(
+    question="What is the capital of France?",
+    context="Paris is the capital of France."
+)
+
+print(result["answer"])
+
+Program 20
+
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis")
+
+result = classifier("I love Python.")
+print(result)
+
+Program 21
+
+from transformers import pipeline
+
+classifier = pipeline(
+    "text-classification",
+    model="distilbert-base-uncased-finetuned-sst-2-english"
+)
+
+result = classifier("This product is excellent.")
+print(result)
+
+Program 22
+
+from transformers import pipeline
+
+ner = pipeline("ner", grouped_entities=True)
+
+result = ner("Elon Musk founded SpaceX in the United States.")
+print(result)
+
+Program 23
+
+from keybert import KeyBERT
+
+kw_model = KeyBERT()
+
+text = "Artificial Intelligence and Machine Learning are transforming healthcare."
+
+keywords = kw_model.extract_keywords(text)
+print(keywords)
+
+Program 24
+
+from transformers import pipeline
+
+rewriter = pipeline("text2text-generation", model="google/flan-t5-base")
+
+text = "Rewrite formally: Send me the report."
+
+result = rewriter(text)
+print(result[0]["generated_text"])
+
+Program 25
+
+from transformers import pipeline
+
+classifier = pipeline("zero-shot-classification")
+
+result = classifier(
+    "Python is widely used in Artificial Intelligence.",
+    candidate_labels=["Technology", "Sports", "Politics", "Health"]
+)
+
+print(result)
+
+Program 26
+
+from transformers import pipeline
+
+classifier = pipeline(
+    "text-classification",
+    model="mrm8488/bert-tiny-finetuned-sms-spam-detection"
+)
+
+result = classifier("Congratulations! You have won a free iPhone.")
+print(result)
+
+Program 27
+
+from transformers import pipeline
+
+detector = pipeline(
+    "text-classification",
+    model="papluca/xlm-roberta-base-language-detection"
+)
+
+result = detector("Bonjour tout le monde")
+print(result)
